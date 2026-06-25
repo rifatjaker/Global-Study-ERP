@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SRS — Global Study ERP, CRM &amp; Video News Portal | A2 Technologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --brand-blue: #2f72b4;
+    --brand-blue-light: #4aa3e0;
+    --brand-slate: #44505f;
+    --brand-ink: #2c3743;
+    --ink: #1f2937;
+    --muted: #64748b;
+    --line: #e6eaf0;
+    --bg: #eef2f7;
+    --paper: #ffffff;
+    --soft: #f6f9fc;
+    --soft2: #eff5fb;
+    --green: #1f9d6b;
+    --amber: #d98b1e;
+    --red: #d9534f;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 600px at 85% -5%, #dce8f5 0%, transparent 55%),
+      radial-gradient(900px 500px at -10% 110%, #e3ecf5 0%, transparent 55%),
+      var(--bg);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== Layout ===== */
+  .layout { display: flex; gap: 28px; max-width: 1180px; margin: 0 auto; padding: 28px 18px 60px; align-items: flex-start; }
+
+  /* ===== Table of contents ===== */
+  .toc {
+    width: 240px; flex-shrink: 0;
+    position: sticky; top: 24px;
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    box-shadow: 0 18px 40px -24px rgba(31,50,80,0.3);
+    border: 1px solid var(--line);
+  }
+  .toc .toc-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .toc .mark {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(140deg, var(--brand-blue), var(--brand-ink));
+    color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 17px;
+  }
+  .toc .mark span { font-size: 11px; transform: translateY(-4px); }
+  .toc .toc-brand b { font-size: 13px; color: var(--brand-slate); letter-spacing: .3px; }
+  .toc h4 { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin: 10px 4px 8px; }
+  .toc a {
+    display: block; text-decoration: none; color: var(--brand-ink);
+    font-size: 12.5px; padding: 7px 10px; border-radius: 8px;
+    border-left: 3px solid transparent; transition: all .15s ease;
+  }
+  .toc a:hover { background: var(--soft2); border-left-color: var(--brand-blue-light); color: var(--brand-blue); }
+
+  .content { flex: 1; min-width: 0; }
+
+  /* ===== Cover ===== */
+  .cover {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #2c3743 0%, #285f96 55%, var(--brand-blue) 100%);
+    color: #fff; border-radius: 22px;
+    padding: 54px 48px 46px;
+    box-shadow: 0 34px 70px -28px rgba(31,50,80,0.55);
+  }
+  .cover::before {
+    content: ""; position: absolute; top: -140px; right: -120px;
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(74,163,224,0.55), transparent 65%);
+  }
+  .cover::after {
+    content: ""; position: absolute; bottom: -80px; left: -60px;
+    width: 280px; height: 280px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent 70%);
+    transform: rotate(25deg);
+  }
+  .cover .inner { position: relative; z-index: 1; }
+  .cover .badge {
+    display: inline-block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    background: rgba(255,255,255,0.16); padding: 6px 14px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.25); margin-bottom: 22px;
+  }
+  .cover h1 { font-size: 38px; font-weight: 900; line-height: 1.15; letter-spacing: -0.5px; }
+  .cover .sub { font-size: 17px; opacity: 0.9; margin-top: 12px; font-weight: 500; }
+  .cover .cover-logo { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
+  .cover .cover-mark {
+    width: 58px; height: 58px; border-radius: 14px; background: #fff; color: var(--brand-blue);
+    font-weight: 900; font-size: 26px; display: grid; place-items: center;
+    box-shadow: 0 10px 24px -8px rgba(0,0,0,0.4);
+  }
+  .cover .cover-mark span { font-size: 15px; transform: translateY(-5px); }
+  .cover .cover-logo .lt b { font-size: 16px; letter-spacing: .5px; display:block;}
+  .cover .cover-logo .lt small { font-size: 11px; font-style: italic; opacity: .85; }
+
+  .cover .meta-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    margin-top: 34px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,0.18);
+  }
+  .cover .meta-grid .m .k { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.7; }
+  .cover .meta-grid .m .v { font-size: 14px; font-weight: 600; margin-top: 2px; }
+
+  /* ===== Section cards ===== */
+  .section {
+    background: var(--paper); border-radius: var(--radius);
+    padding: 30px 34px; margin-top: 24px;
+    box-shadow: 0 18px 44px -28px rgba(31,50,80,0.3);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .section-head .num {
+    width: 40px; height: 40px; flex-shrink: 0; border-radius: 11px;
+    background: linear-gradient(140deg, var(--brand-blue), var(--brand-blue-light));
+    color: #fff; font-weight: 800; font-size: 16px; display: grid; place-items: center;
+    box-shadow: 0 8px 16px -8px rgba(47,114,180,0.7);
+  }
+  .section-head h2 { font-size: 22px; font-weight: 800; color: var(--brand-ink); letter-spacing: -0.3px; }
+  .section p { color: #374151; margin-bottom: 12px; }
+  .section p:last-child { margin-bottom: 0; }
+
+  h3.sub { font-size: 15px; font-weight: 700; color: var(--brand-blue); margin: 22px 0 10px; }
+  h4.sub2 { font-size: 13px; font-weight: 700; color: var(--brand-slate); margin: 16px 0 8px; text-transform: uppercase; letter-spacing: .5px; }
+
+  /* ===== Tables ===== */
+  table.info { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0 4px; overflow: hidden; border-radius: 10px; }
+  table.info th, table.info td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+  table.info th { background: var(--soft2); color: var(--brand-ink); font-weight: 600; width: 38%; }
+  table.info tr:last-child td, table.info tr:last-child th { border-bottom: none; }
+  table.info tr:hover td { background: var(--soft); }
+
+  /* ===== Bullet lists ===== */
+  ul.clean { list-style: none; }
+  ul.clean li { position: relative; padding-left: 22px; margin: 6px 0; color: #374151; font-size: 14px; }
+  ul.clean li::before {
+    content: ""; position: absolute; left: 2px; top: 9px;
+    width: 7px; height: 7px; border-radius: 2px; transform: rotate(45deg);
+    background: var(--brand-blue-light);
+  }
+
+  /* two/three column grids for lists */
+  .cols-2 { columns: 2; column-gap: 36px; }
+  .cols-3 { columns: 3; column-gap: 28px; }
+  .cols-2 li, .cols-3 li { break-inside: avoid; }
+
+  /* ===== Module cards ===== */
+  .modules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .mod {
+    border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px;
+    background: linear-gradient(180deg, #fff, var(--soft));
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .mod:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -20px rgba(47,114,180,0.5); }
+  .mod .mh { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .mod .mh .ic {
+    width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+    background: var(--soft2); color: var(--brand-blue);
+    display: grid; place-items: center; font-size: 18px;
+  }
+  .mod .mh .mt { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .mod .mh .mn { font-size: 15px; font-weight: 700; color: var(--brand-ink); line-height: 1.25; }
+
+  /* ===== Status badges ===== */
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+  .badge-pill {
+    font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+    background: var(--soft2); color: var(--brand-blue); border: 1px solid #d6e6f5;
+  }
+  .badge-pill.green { background: #e7f6ef; color: var(--green); border-color: #bfe8d4; }
+  .badge-pill.amber { background: #fdf2e0; color: var(--amber); border-color: #f5e0b8; }
+  .badge-pill.red   { background: #fbe9e8; color: var(--red); border-color: #f3c9c7; }
+  .badge-pill.slate { background: #eef1f4; color: var(--brand-slate); border-color: #dfe4ea; }
+
+  /* ===== Callout ===== */
+  .callout {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(180deg, var(--soft2), #fff);
+    border: 1px solid #d6e6f5; border-left: 4px solid var(--brand-blue);
+    border-radius: 12px; padding: 16px 18px; margin: 12px 0 4px;
+    font-size: 13.5px; color: #374151;
+  }
+  .callout-ic {
+    width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px;
+    background: var(--brand-blue); color: #fff; display: grid; place-items: center; font-size: 19px;
+  }
+  .callout b { color: var(--brand-ink); }
+
+  /* ===== Workflow flow ===== */
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+  .flow .step {
+    background: var(--paper); border: 1.5px solid var(--brand-blue-light);
+    color: var(--brand-blue); font-weight: 600; font-size: 12.5px;
+    padding: 7px 13px; border-radius: 9px;
+  }
+  .flow .arrow { color: var(--brand-blue-light); font-weight: 800; }
+
+  /* ===== Tech / phase chips ===== */
+  .chip-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 8px; }
+  .chip-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--soft); }
+  .chip-card h5 { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--brand-blue); margin-bottom: 8px; }
+  .chip { display:inline-block; font-size:12px; font-weight:500; background:#fff; border:1px solid var(--line); color:var(--brand-ink); padding:4px 10px; border-radius:7px; margin:3px 4px 3px 0; font-family:"JetBrains Mono", monospace; }
+
+  /* ===== Phase timeline ===== */
+  .timeline { position: relative; margin-left: 8px; padding-left: 26px; border-left: 2px dashed #cdd9e6; }
+  .tl-item { position: relative; margin-bottom: 18px; }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-item .dot {
+    position: absolute; left: -34px; top: 2px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--brand-blue); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--brand-blue-light);
+  }
+  .tl-item .pt { font-weight: 700; color: var(--brand-ink); font-size: 14px; }
+
+  /* ===== KPI stat row ===== */
+  .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin: 6px 0; }
+  .stat { text-align: center; border: 1px solid var(--line); border-radius: 12px; padding: 16px 8px; background: var(--soft); }
+  .stat .big { font-size: 22px; font-weight: 800; color: var(--brand-blue); }
+  .stat .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ===== Signature / footer ===== */
+  .signoff {
+    margin-top: 24px; background: linear-gradient(135deg, var(--brand-ink), #1d2730);
+    color: #fff; border-radius: 18px; padding: 32px 34px;
+  }
+  .signoff h3 { color: #fff; font-size: 18px; margin-bottom: 6px; }
+  .signoff .dev { font-size: 15px; font-weight: 700; margin-top: 12px; }
+  .signoff .role { font-size: 13px; opacity: 0.82; }
+  .signoff .tech { margin-top: 16px; font-size: 12px; opacity: 0.85; line-height: 1.9; }
+  .signoff .tech b { color: var(--brand-blue-light); }
+  .signoff a { color: var(--brand-blue-light); text-decoration: none; }
+
+  /* ===== Print button ===== */
+  .fab {
+    position: fixed; right: 22px; bottom: 22px; z-index: 50;
+    border: none; cursor: pointer; background: var(--brand-blue); color: #fff;
+    padding: 13px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; font-family: inherit;
+    box-shadow: 0 12px 26px -10px rgba(47,114,180,0.9); transition: transform .15s ease, background .15s ease;
+  }
+  .fab:hover { background: #285f96; transform: translateY(-2px); }
+
+  @media (max-width: 980px) {
+    .toc { display: none; }
+    .modules, .chip-grid, .stats { grid-template-columns: 1fr 1fr; }
+    .cover .meta-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px) {
+    .modules, .chip-grid, .stats, .cover .meta-grid { grid-template-columns: 1fr; }
+    .cols-2, .cols-3 { columns: 1; }
+    .cover { padding: 38px 24px; }
+    .cover h1 { font-size: 28px; }
+    .section { padding: 24px 20px; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .toc, .fab { display: none; }
+    .layout { display: block; padding: 0; max-width: 100%; }
+    .section, .cover, .signoff { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .mod:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<button class="fab" onclick="window.print()">⬇ Download / Print PDF</button>
+
+<div class="layout">
+
+  <!-- ============ TOC ============ -->
+  <nav class="toc">
+    <div class="toc-brand">
+      <div class="mark">A<span>2</span></div>
+      <b>A2 Technologies</b>
+    </div>
+    <h4>Contents</h4>
+    <a href="#s1">1 · Document Information</a>
+    <a href="#s2">2 · Project Overview</a>
+    <a href="#s3">3 · Objectives</a>
+    <a href="#s4">4 · User Roles</a>
+    <a href="#s5">5 · System Modules</a>
+    <a href="#s6">6 · Security</a>
+    <a href="#s7">7 · Performance</a>
+    <a href="#s8">8 · Technology Stack</a>
+    <a href="#s9">9 · Deliverables</a>
+    <a href="#signoff">Prepared By</a>
+  </nav>
+
+  <!-- ============ CONTENT ============ -->
+  <main class="content">
+
+    <!-- Cover -->
+    <header class="cover">
+      <div class="inner">
+        <div class="cover-logo">
+          <div class="cover-mark">A<span>2</span></div>
+          <div class="lt">
+            <b>A2 TECHNOLOGIES</b>
+            <small>From Point A to the Future.</small>
+          </div>
+        </div>
+        <span class="badge">Software Requirements Specification</span>
+        <h1>Global Study ERP, CRM<br />&amp; Video News Portal</h1>
+        <div class="sub">A comprehensive web platform for student recruitment, counseling, admissions, visa &amp; educational media.</div>
+
+        <div class="meta-grid">
+          <div class="m"><div class="k">Client</div><div class="v">Global Study Ltd.</div></div>
+          <div class="m"><div class="k">Version</div><div class="v">1.0</div></div>
+          <div class="m"><div class="k">Document Type</div><div class="v">SRS</div></div>
+          <div class="m"><div class="k">Prepared By</div><div class="v">A2 Technologies</div></div>
+          <div class="m"><div class="k">Lead Developer</div><div class="v">Imam Hossain (Rifat)</div></div>
+          <div class="m"><div class="k">Experience</div><div class="v">11+ Years</div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Document Information -->
+    <section class="section" id="s1">
+      <div class="section-head"><div class="num">1</div><h2>Document Information</h2></div>
+      <table class="info">
+        <tr><th>Project Name</th><td>Global Study ERP, CRM &amp; Video News Portal</td></tr>
+        <tr><th>Client</th><td>Global Study Ltd.</td></tr>
+        <tr><th>Development Company</th><td>A2 Technologies</td></tr>
+        <tr><th>Lead Developer</th><td>Imam Hossain (Rifat)</td></tr>
+        <tr><th>Version</th><td>1.0</td></tr>
+        <tr><th>Document Type</th><td>Software Requirements Specification (SRS)</td></tr>
+        <tr><th>Platform</th><td>Web-Based Application</td></tr>
+        <tr><th>Deployment</th><td>Cloud / VPS Based</td></tr>
+        <tr><th>Database</th><td>MySQL 8</td></tr>
+        <tr><th>Backend</th><td>PHP 8 REST API</td></tr>
+        <tr><th>Frontend</th><td>React (Vite) + Tailwind CSS</td></tr>
+        <tr><th>Authentication</th><td>JWT</td></tr>
+      </table>
+    </section>
+
+    <!-- 2. Project Overview -->
+    <section class="section" id="s2">
+      <div class="section-head"><div class="num">2</div><h2>Project Overview</h2></div>
+      <p>The proposed solution is a comprehensive web-based ERP, CRM, Student Management, Partner Management, and Video News Portal system designed for <b>Global Study Ltd.</b></p>
+      <p>The platform will digitize and automate all operational processes related to student recruitment, career counseling, university admission, visa processing, scholarship management, accommodation assistance, travel support, and educational media publishing.</p>
+      <p>The system will centralize all business activities into a single, unified platform.</p>
+    </section>
+
+    <!-- 3. Objectives -->
+    <section class="section" id="s3">
+      <div class="section-head"><div class="num">3</div><h2>Project Objectives</h2></div>
+      <ul class="clean cols-2">
+        <li>Digitize all student counseling processes.</li>
+        <li>Centralize student and application management.</li>
+        <li>Improve counselor productivity.</li>
+        <li>Automate admission workflows.</li>
+        <li>Track visa processing stages.</li>
+        <li>Manage partner agencies and commissions.</li>
+        <li>Publish educational video content.</li>
+        <li>Generate business intelligence reports.</li>
+        <li>Improve communication with students and partners.</li>
+      </ul>
+    </section>
+
+    <!-- 4. User Roles -->
+    <section class="section" id="s4">
+      <div class="section-head"><div class="num">4</div><h2>User Roles</h2></div>
+      <div class="modules">
+        <div class="mod">
+          <div class="mh"><div class="ic">★</div><div><div class="mt">4.1</div><div class="mn">Super Administrator</div></div></div>
+          <ul class="clean">
+            <li>System configuration</li><li>User management</li><li>Branch management</li>
+            <li>University management</li><li>Video approval</li><li>Report generation</li><li>Access control</li>
+          </ul>
+        </div>
+        <div class="mod">
+          <div class="mh"><div class="ic">▣</div><div><div class="mt">4.2</div><div class="mn">Branch Manager</div></div></div>
+          <ul class="clean">
+            <li>Branch performance monitoring</li><li>Staff supervision</li>
+            <li>Student progress tracking</li><li>Revenue reports</li>
+          </ul>
+        </div>
+        <div class="mod">
+          <div class="mh"><div class="ic">✦</div><div><div class="mt">4.3</div><div class="mn">Counselor</div></div></div>
+          <ul class="clean">
+            <li>Lead management</li><li>Student counseling</li><li>Application preparation</li>
+            <li>Student communication</li><li>Progress tracking</li>
+          </ul>
+        </div>
+        <div class="mod">
+          <div class="mh"><div class="ic">◎</div><div><div class="mt">4.4</div><div class="mn">Student</div></div></div>
+          <ul class="clean">
+            <li>Profile management</li><li>Document upload</li>
+            <li>Application tracking</li><li>Visa status tracking</li>
+          </ul>
+        </div>
+        <div class="mod">
+          <div class="mh"><div class="ic">⬡</div><div><div class="mt">4.5</div><div class="mn">Partner Agency</div></div></div>
+          <ul class="clean">
+            <li>Student referral</li><li>Application monitoring</li><li>Commission tracking</li>
+          </ul>
+        </div>
+        <div class="mod">
+          <div class="mh"><div class="ic">▶</div><div><div class="mt">4.6</div><div class="mn">Content Contributor</div></div></div>
+          <ul class="clean">
+            <li>Educational content submission</li><li>Video submission</li><li>News submission</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. System Modules -->
+    <section class="section" id="s5">
+      <div class="section-head"><div class="num">5</div><h2>System Modules</h2></div>
+
+      <!-- Module 1 -->
+      <h3 class="sub">Module 1 · CRM &amp; Lead Management</h3>
+      <h4 class="sub2">Lead Registration — capture leads from</h4>
+      <ul class="clean cols-3">
+        <li>Website forms</li><li>Facebook campaigns</li><li>WhatsApp inquiries</li>
+        <li>Walk-in visitors</li><li>Partner agencies</li>
+      </ul>
+      <h4 class="sub2">Lead Information</h4>
+      <ul class="clean cols-3">
+        <li>Full Name</li><li>Email</li><li>Phone Number</li>
+        <li>Preferred Country</li><li>Preferred Course</li><li>Budget</li><li>Notes</li>
+      </ul>
+      <h4 class="sub2">Lead Status</h4>
+      <div class="badges">
+        <span class="badge-pill slate">New</span>
+        <span class="badge-pill">Contacted</span>
+        <span class="badge-pill">Follow-Up</span>
+        <span class="badge-pill">Counseling Scheduled</span>
+        <span class="badge-pill">Interested</span>
+        <span class="badge-pill amber">Application Started</span>
+        <span class="badge-pill amber">Application Submitted</span>
+        <span class="badge-pill amber">Visa Processing</span>
+        <span class="badge-pill green">Enrolled</span>
+        <span class="badge-pill red">Closed</span>
+      </div>
+      <h4 class="sub2">Follow-Up Management</h4>
+      <ul class="clean cols-2">
+        <li>Call reminders</li><li>Task scheduling</li><li>Notes</li><li>Meeting records</li>
+      </ul>
+
+      <!-- Module 2 -->
+      <h3 class="sub">Module 2 · Student Management</h3>
+      <h4 class="sub2">Personal Information</h4>
+      <ul class="clean cols-3">
+        <li>Name</li><li>Date of Birth</li><li>Gender</li><li>Nationality</li>
+        <li>Passport Information <span class="badge-pill green" style="margin-left:4px;">MRZ Auto-Capture</span></li>
+      </ul>
+      <div class="callout">
+        <div class="callout-ic">⎙</div>
+        <div>
+          <b>MRZ-Based Passport Capture.</b> Passport details are auto-filled by scanning the
+          <b>Machine Readable Zone (MRZ)</b> of the passport — no manual typing required.
+          Manual entry remains available as a fallback when MRZ scanning is not possible.
+          <div class="badges" style="margin-top:10px;">
+            <span class="badge-pill">Passport No.</span>
+            <span class="badge-pill">Surname &amp; Given Name</span>
+            <span class="badge-pill">Nationality</span>
+            <span class="badge-pill">Date of Birth</span>
+            <span class="badge-pill">Sex</span>
+            <span class="badge-pill">Issuing Country</span>
+            <span class="badge-pill">Expiry Date</span>
+            <span class="badge-pill green">Auto-validated Checksum</span>
+          </div>
+        </div>
+      </div>
+      <h4 class="sub2">Academic Information</h4>
+      <ul class="clean cols-2">
+        <li>SSC / O-Level</li><li>HSC / A-Level</li><li>Bachelor Degree</li><li>Master Degree</li>
+      </ul>
+      <h4 class="sub2">Test Scores</h4>
+      <ul class="clean cols-3"><li>IELTS</li><li>TOEFL</li><li>PTE</li><li>JLPT</li></ul>
+      <h4 class="sub2">Document Management — upload &amp; manage</h4>
+      <ul class="clean cols-3">
+        <li>Passport</li><li>Certificates</li><li>Transcripts</li><li>CV</li>
+        <li>SOP</li><li>Recommendation Letter</li><li>Bank Statement</li>
+      </ul>
+
+      <!-- Module 3 -->
+      <h3 class="sub">Module 3 · Career Counseling</h3>
+      <h4 class="sub2">Counseling Sessions</h4>
+      <ul class="clean cols-2">
+        <li>Schedule Appointment</li><li>Meeting Notes</li>
+        <li>Career Assessment</li><li>Recommendation Reports</li>
+      </ul>
+      <h4 class="sub2">Recommendation System — suggest</h4>
+      <ul class="clean cols-2"><li>Country</li><li>University</li><li>Course</li><li>Scholarship</li></ul>
+
+      <!-- Module 4 -->
+      <h3 class="sub">Module 4 · University Management</h3>
+      <h4 class="sub2">University Database</h4>
+      <ul class="clean cols-2">
+        <li>University Name</li><li>Country</li><li>Ranking</li><li>Tuition Fees</li>
+        <li>Entry Requirements</li><li>Available Courses</li><li>Intake Information</li>
+      </ul>
+      <h4 class="sub2">Search Filters</h4>
+      <ul class="clean cols-2"><li>Country</li><li>Tuition Fee</li><li>Ranking</li><li>Program Type</li></ul>
+
+      <!-- Module 5 -->
+      <h3 class="sub">Module 5 · Admission Application Management</h3>
+      <h4 class="sub2">Application Workflow</h4>
+      <div class="flow">
+        <span class="step">Lead</span><span class="arrow">→</span>
+        <span class="step">Student Profile</span><span class="arrow">→</span>
+        <span class="step">Document Verification</span><span class="arrow">→</span>
+        <span class="step">University Selection</span><span class="arrow">→</span>
+        <span class="step">Application Submission</span><span class="arrow">→</span>
+        <span class="step">Offer Letter</span><span class="arrow">→</span>
+        <span class="step">Acceptance</span><span class="arrow">→</span>
+        <span class="step">Tuition Payment</span><span class="arrow">→</span>
+        <span class="step">Visa Application</span>
+      </div>
+      <h4 class="sub2">Application Status</h4>
+      <div class="badges">
+        <span class="badge-pill slate">Draft</span>
+        <span class="badge-pill amber">Pending Documents</span>
+        <span class="badge-pill">Ready to Submit</span>
+        <span class="badge-pill">Submitted</span>
+        <span class="badge-pill green">Offer Received</span>
+        <span class="badge-pill green">Accepted</span>
+        <span class="badge-pill red">Rejected</span>
+        <span class="badge-pill amber">Deferred</span>
+      </div>
+
+      <!-- Module 6 -->
+      <h3 class="sub">Module 6 · Visa Processing</h3>
+      <h4 class="sub2">Visa Checklist</h4>
+      <ul class="clean cols-2">
+        <li>Passport</li><li>Financial Documents</li><li>Medical Reports</li>
+        <li>Insurance</li><li>Visa Application Form</li>
+      </ul>
+      <h4 class="sub2">Visa Status</h4>
+      <div class="badges">
+        <span class="badge-pill slate">Not Started</span>
+        <span class="badge-pill amber">In Preparation</span>
+        <span class="badge-pill">Submitted</span>
+        <span class="badge-pill">Interview Scheduled</span>
+        <span class="badge-pill green">Approved</span>
+        <span class="badge-pill red">Rejected</span>
+      </div>
+
+      <!-- Module 7 -->
+      <h3 class="sub">Module 7 · Scholarship Management</h3>
+      <h4 class="sub2">Scholarship Database — store</h4>
+      <ul class="clean cols-3">
+        <li>Scholarship Name</li><li>Country</li><li>University</li><li>Amount</li><li>Eligibility</li>
+      </ul>
+      <p style="font-size:13.5px;">Student Matching: automatic scholarship recommendations based on eligibility.</p>
+
+      <!-- Module 8 -->
+      <h3 class="sub">Module 8 · Accommodation Management</h3>
+      <h4 class="sub2">Accommodation Types</h4>
+      <ul class="clean cols-3"><li>University Dormitory</li><li>Shared Apartment</li><li>Homestay</li></ul>
+      <h4 class="sub2">Features</h4>
+      <ul class="clean cols-3"><li>Booking Requests</li><li>Availability Tracking</li><li>Check-In Management</li></ul>
+
+      <!-- Module 9 -->
+      <h3 class="sub">Module 9 · Travel Management</h3>
+      <ul class="clean cols-2">
+        <li>Flight Information</li><li>Airport Pickup Requests</li>
+        <li>Insurance Tracking</li><li>Departure Schedule</li>
+      </ul>
+
+      <!-- Module 10 -->
+      <h3 class="sub">Module 10 · Pre-Departure Briefing</h3>
+      <ul class="clean cols-2">
+        <li>Briefing Sessions</li><li>Student Attendance</li>
+        <li>Travel Guidelines</li><li>Emergency Contacts</li>
+      </ul>
+
+      <!-- Module 11 -->
+      <h3 class="sub">Module 11 · Partner Agency Management</h3>
+      <h4 class="sub2">Agency Profile</h4>
+      <ul class="clean cols-3"><li>Agency Information</li><li>Contact Details</li><li>Agreement Information</li></ul>
+      <h4 class="sub2">Features</h4>
+      <ul class="clean cols-2">
+        <li>Student Referral Tracking</li><li>Commission Management</li>
+        <li>Invoice Generation</li><li>Payment History</li>
+      </ul>
+
+      <!-- Module 12 -->
+      <h3 class="sub">Module 12 · Communication Center</h3>
+      <h4 class="sub2">Email Notifications</h4>
+      <ul class="clean cols-3"><li>Admission Updates</li><li>Visa Updates</li><li>Counseling Reminders</li></ul>
+      <h4 class="sub2">SMS Notifications</h4>
+      <ul class="clean cols-3"><li>Appointment Reminder</li><li>Application Status</li><li>Visa Status</li></ul>
+      <h4 class="sub2">WhatsApp Notifications</h4>
+      <ul class="clean cols-2"><li>Automated Messaging</li><li>Follow-Up Alerts</li></ul>
+
+      <!-- Module 13 -->
+      <h3 class="sub">Module 13 · Reports &amp; Analytics</h3>
+      <h4 class="sub2">Dashboard</h4>
+      <div class="stats">
+        <div class="stat"><div class="big">Total</div><div class="lbl">Leads</div></div>
+        <div class="stat"><div class="big">Active</div><div class="lbl">Students</div></div>
+        <div class="stat"><div class="big">Apps</div><div class="lbl">Submitted</div></div>
+        <div class="stat"><div class="big">Visa</div><div class="lbl">Success Rate</div></div>
+      </div>
+      <h4 class="sub2">Reports</h4>
+      <ul class="clean cols-2">
+        <li>Student Reports — Country-wise</li><li>Student Reports — University-wise</li>
+        <li>Financial — Revenue</li><li>Financial — Expenses</li>
+        <li>Financial — Commission</li><li>Counselor — Lead Conversion Rate</li>
+        <li>Counselor — Performance Metrics</li><li>Revenue Overview</li>
+      </ul>
+
+      <!-- Module 14 -->
+      <h3 class="sub">Module 14 · Video News Portal</h3>
+      <h4 class="sub2">Public Portal</h4>
+      <ul class="clean cols-2">
+        <li>Video Listing</li><li>Search Videos</li>
+        <li>Category Browsing</li><li>Featured Videos</li>
+      </ul>
+      <h4 class="sub2">Contributor Portal — Submit Video fields</h4>
+      <ul class="clean cols-3">
+        <li>Title</li><li>Description</li><li>YouTube URL</li>
+        <li>Thumbnail</li><li>Category</li><li>Tags</li>
+      </ul>
+      <div class="badges">
+        <span class="badge-pill amber">Pending</span>
+        <span class="badge-pill green">Approved</span>
+        <span class="badge-pill red">Rejected</span>
+      </div>
+      <h4 class="sub2">Admin Moderation</h4>
+      <ul class="clean cols-2">
+        <li>Review Submissions</li><li>Approve Videos</li><li>Reject Videos</li>
+        <li>Manage Categories</li><li>Manage Featured Content</li>
+      </ul>
+      <h4 class="sub2">Video Categories</h4>
+      <div class="badges">
+        <span class="badge-pill">Study Abroad News</span>
+        <span class="badge-pill">Scholarship Updates</span>
+        <span class="badge-pill">University News</span>
+        <span class="badge-pill">Visa News</span>
+        <span class="badge-pill">Immigration News</span>
+        <span class="badge-pill">Student Experiences</span>
+        <span class="badge-pill">Education Fair</span>
+      </div>
+    </section>
+
+    <!-- 6. Security -->
+    <section class="section" id="s6">
+      <div class="section-head"><div class="num">6</div><h2>Security Requirements</h2></div>
+      <h4 class="sub2">Authentication</h4>
+      <ul class="clean cols-3"><li>JWT Authentication</li><li>Secure Password Encryption</li><li>Session Management</li></ul>
+      <h4 class="sub2">Authorization — Role-Based Access Control (RBAC)</h4>
+      <div class="badges">
+        <span class="badge-pill">Create</span>
+        <span class="badge-pill">Read</span>
+        <span class="badge-pill">Update</span>
+        <span class="badge-pill">Delete</span>
+        <span class="badge-pill green">Approve</span>
+      </div>
+    </section>
+
+    <!-- 7. Performance -->
+    <section class="section" id="s7">
+      <div class="section-head"><div class="num">7</div><h2>Performance Requirements</h2></div>
+      <div class="stats">
+        <div class="stat"><div class="big">10,000+</div><div class="lbl">Students Supported</div></div>
+        <div class="stat"><div class="big">100+</div><div class="lbl">Staff Users</div></div>
+        <div class="stat"><div class="big">&lt; 2s</div><div class="lbl">API Response</div></div>
+        <div class="stat"><div class="big">100%</div><div class="lbl">Mobile Responsive</div></div>
+      </div>
+      <ul class="clean" style="margin-top:14px;"><li>SEO-friendly public portal.</li></ul>
+    </section>
+
+    <!-- 8. Technology Stack -->
+    <section class="section" id="s8">
+      <div class="section-head"><div class="num">8</div><h2>Technology Stack</h2></div>
+      <div class="chip-grid">
+        <div class="chip-card">
+          <h5>Frontend</h5>
+          <span class="chip">React (Vite)</span><span class="chip">Tailwind CSS</span>
+          <span class="chip">Axios</span><span class="chip">React Router</span>
+        </div>
+        <div class="chip-card">
+          <h5>Backend</h5>
+          <span class="chip">PHP 8</span><span class="chip">RESTful API</span>
+        </div>
+        <div class="chip-card">
+          <h5>Database &amp; Security</h5>
+          <span class="chip">MySQL 8</span><span class="chip">JWT Auth</span>
+          <span class="chip">Password Hashing</span><span class="chip">HTTPS</span>
+        </div>
+        <div class="chip-card">
+          <h5>Deployment</h5>
+          <span class="chip">Ubuntu Server</span><span class="chip">Nginx</span><span class="chip">Docker</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Deliverables -->
+    <section class="section" id="s9">
+      <div class="section-head"><div class="num">9</div><h2>Deliverables</h2></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="dot"></div><div class="pt">Phase 1 — Foundation</div>
+          <ul class="clean cols-2"><li>CRM</li><li>Lead Management</li><li>Student Management</li><li>Counseling Module</li></ul>
+        </div>
+        <div class="tl-item"><div class="dot"></div><div class="pt">Phase 2 — Admissions</div>
+          <ul class="clean cols-2"><li>University Management</li><li>Application Management</li><li>Visa Processing</li></ul>
+        </div>
+        <div class="tl-item"><div class="dot"></div><div class="pt">Phase 3 — Student Services</div>
+          <ul class="clean cols-2"><li>Scholarship</li><li>Accommodation</li><li>Travel Management</li></ul>
+        </div>
+        <div class="tl-item"><div class="dot"></div><div class="pt">Phase 4 — Partners &amp; Insights</div>
+          <ul class="clean cols-2"><li>Partner Agency Portal</li><li>Reports &amp; Analytics</li></ul>
+        </div>
+        <div class="tl-item"><div class="dot"></div><div class="pt">Phase 5 — Media</div>
+          <ul class="clean cols-2"><li>Video News Portal</li><li>Public Website Integration</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sign off -->
+    <section class="signoff" id="signoff">
+      <h3>Prepared By</h3>
+      <p style="opacity:.9;">A2 Technologies — From Point A to the Future.</p>
+      <div class="dev">Imam Hossain (Rifat)</div>
+      <div class="role">Full-Stack &amp; Android App Developer · 11+ Years of Professional Software Development Experience</div>
+      <div class="tech">
+        <b>Expertise:</b> React (Vite), Next.js, Go (GIN), RESTful APIs, AWS Cloud &amp; Terraform, Docker, CI/CD<br />
+        <b>Project Stack:</b> React (Vite) • PHP 8 • MySQL 8 • JWT Authentication • Tailwind CSS<br />
+        <b>Project Type:</b> Web-Based ERP, CRM &amp; Media Platform for Global Study Ltd.<br />
+        <b>Website:</b> <a href="#">A2 Technologies</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>
